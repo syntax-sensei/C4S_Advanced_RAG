@@ -1,6 +1,7 @@
 import spacy
 from spacy import displacy
 from spacy.pipeline import EntityRuler
+from ..data.cache.webpage import motherson_site 
 
 nlp = spacy.load("en_core_web_trf")
 ruler = nlp.add_pipe("entity_ruler")
