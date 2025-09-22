@@ -1,0 +1,64 @@
+CREATE TABLE "companies" (
+	"id"	INTEGER,
+	"name"	TEXT,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE "sources" (
+	"id"	TEXT,
+	"type"	TEXT,
+	"url"	TEXT,
+	"file_path"	TEXT,
+	"title"	TEXT,
+	"page_number"	INTEGER,
+	"publish_date"	TEXT,
+	"fetched_at"	TEXT,
+	"location"	TEXT,
+	"language"	TEXT,
+	PRIMARY KEY("id")
+);
+
+CREATE TABLE "divisions" (
+	"id"	INTEGER,
+	"name"	TEXT,
+	"company_id"	INTEGER,
+	PRIMARY KEY("id"),
+	FOREIGN KEY("company_id") REFERENCES "companies"("id")
+);
+
+CREATE TABLE "events" (
+	"id"	INTEGER,
+	"facility_id"	INTEGER,
+	"type"	TEXT,
+	"date"	TEXT,
+	"source_id"	INTEGER,
+	PRIMARY KEY("id"),
+	FOREIGN KEY("facility_id") REFERENCES "facilities"("id"),
+	FOREIGN KEY("source_id") REFERENCES "sources"("id")
+);
+
+CREATE TABLE "facilities" (
+	"id"	INTEGER,
+	"name"	TEXT,
+	"city"	TEXT,
+	"state"	TEXT,
+	"country"	TEXT,
+	"status"	TEXT,
+	"first_date"	TEXT,
+	"source_id"	INTEGER,
+	"division_id"	INTEGER,
+	PRIMARY KEY("id"),
+	FOREIGN KEY("division_id") REFERENCES "divisions"("id"),
+	FOREIGN KEY("source_id") REFERENCES "sources"("id")
+);
+
+CREATE TABLE "jobs" (
+	"id"	INTEGER,
+	"title"	TEXT,
+	"location"	TEXT,
+	"facility_id"	INTEGER,
+	"source_id"	INTEGER,
+	PRIMARY KEY("id"),
+	FOREIGN KEY("facility_id") REFERENCES "facilities"("id"),
+	FOREIGN KEY("source_id") REFERENCES "sources"("id")
+);

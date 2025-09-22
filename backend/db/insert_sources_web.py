@@ -60,5 +60,5 @@ insert_source_from_json(conn, json_file)
 
 # Verify
 print("\nVerifying inserted data:")
-for row in conn.execute("SELECT * FROM sources LIMIT 10"):
+for row in conn.execute("SELECT * FROM sources where id like 'src_web_%' LIMIT 10"):
     print(row)

@@ -1,3 +1,5 @@
 spacy
 trafilatura
 deep-translator
+langchain-qdrant
+

@@ -131,3 +131,6 @@ if __name__ == "__main__":
     ner_output = os.path.join(os.path.dirname(current_dir), "ner", "entities.json")
 
     extract_entities_web(web_json_file, ner_output)
+    extract_entities_pdf(pdf_json_file, ner_output)
+    
+    print(f"Entities extracted and saved to {ner_output}")
