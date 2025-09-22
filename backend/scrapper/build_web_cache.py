@@ -73,7 +73,7 @@ async def fetch_with_delay(url, idx):
     
     # Create JSON entry
     entry = {
-        "id": f"src_{idx:03d}",
+        "id": f"src_web_{idx:03d}",
         "type": "webpage",
         "url": url,
         "title": title,
