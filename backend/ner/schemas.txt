@@ -1,64 +1,37 @@
-CREATE TABLE "companies" (
-	"id"	INTEGER,
-	"name"	TEXT,
-	PRIMARY KEY("id")
-);
+companies: CREATE TABLE "companies" ("id" INTEGER, "name" TEXT, PRIMARY KEY("id")) 
 
-CREATE TABLE "sources" (
-	"id"	TEXT,
-	"type"	TEXT,
-	"url"	TEXT,
-	"file_path"	TEXT,
-	"title"	TEXT,
-	"page_number"	INTEGER,
-	"publish_date"	TEXT,
-	"fetched_at"	TEXT,
-	"location"	TEXT,
-	"language"	TEXT,
-	PRIMARY KEY("id")
-);
 
-CREATE TABLE "divisions" (
-	"id"	INTEGER,
-	"name"	TEXT,
-	"company_id"	INTEGER,
-	PRIMARY KEY("id"),
-	FOREIGN KEY("company_id") REFERENCES "companies"("id")
-);
 
-CREATE TABLE "events" (
-	"id"	INTEGER,
-	"facility_id"	INTEGER,
-	"type"	TEXT,
-	"date"	TEXT,
-	"source_id"	INTEGER,
-	PRIMARY KEY("id"),
-	FOREIGN KEY("facility_id") REFERENCES "facilities"("id"),
-	FOREIGN KEY("source_id") REFERENCES "sources"("id")
-);
+division_sources: CREATE TABLE "division sources" ("id" INTEGER, "division id" INTEGER NOT NULL, "source id" INTEGER NOT NULL, UNIQUE ("division id", "source id"), PRIMARY KEY ("id" AUTOINCREMENT), FOREIGN KEY ("division id") REFERENCES "divisions" ("id"), FOREIGN KEY ("source id") REFERENCES "sources" ("id")) 
 
-CREATE TABLE "facilities" (
-	"id"	INTEGER,
-	"name"	TEXT,
-	"city"	TEXT,
-	"state"	TEXT,
-	"country"	TEXT,
-	"status"	TEXT,
-	"first_date"	TEXT,
-	"source_id"	INTEGER,
-	"division_id"	INTEGER,
-	PRIMARY KEY("id"),
-	FOREIGN KEY("division_id") REFERENCES "divisions"("id"),
-	FOREIGN KEY("source_id") REFERENCES "sources"("id")
-);
 
-CREATE TABLE "jobs" (
-	"id"	INTEGER,
-	"title"	TEXT,
-	"location"	TEXT,
-	"facility_id"	INTEGER,
-	"source_id"	INTEGER,
-	PRIMARY KEY("id"),
-	FOREIGN KEY("facility_id") REFERENCES "facilities"("id"),
-	FOREIGN KEY("source_id") REFERENCES "sources"("id")
-);
+
+divisions: CREATE TABLE divisions (id INTEGER PRIMARY KEY, name TEXT, company id INTEGER, FOREIGN KEY (company_id) REFERENCES companies (id)) 
+
+
+
+event_sources: CREATE TABLE "event sources" ("id" INTEGER, "event id" INTEGER NOT NULL, "source id" INTEGER NOT NULL, UNIQUE("event id","source id"), PRIMARY KEY ("id" AUTOINCREMENT), FOREIGN KEY ("event id") REFERENCES "events" ("id"), FOREIGN KEY ("source id") REFERENCES "sources" ("id")) 
+
+
+
+events: CREATE TABLE "events" ("id" INTEGER, "name" TEXT, "source id" INTEGER, PRIMARY KEY ("id"), FOREIGN KEY ("source id") REFERENCES "sources" ("id")) 
+
+
+
+facilities: CREATE TABLE "facilities" ("id" INTEGER, "name" TEXT, "source id" INTEGER, PRIMARY KEY ("id"), FOREIGN KEY ("source id") REFERENCES "sources" ("id")) 
+
+
+
+job_sources: CREATE TABLE job sources (id INTEGER PRIMARY KEY AUTOINCREMENT, job id INTEGER NOT NULL, source id INTEGER NOT NULL, FOREIGN KEY (job_id) REFERENCES jobs (id), FOREIGN KEY (source id) REFERENCES sources (id), UNIQUE (job id, source id)) 
+
+
+
+jobs: CREATE TABLE "jobs" ("id" INTEGER, "title" TEXT, "location" TEXT, "facility id" INTEGER, "source id" INTEGER, PRIMARY KEY ("id"), FOREIGN KEY ("facility id") REFERENCES "facilities" ("id"), FOREIGN KEY ("source id") REFERENCES "sources" ("id")) 
+
+
+
+sources: CREATE TABLE sources (id TEXT PRIMARY KEY, e.g. "src 001" (from JSON) type TEXT, "pdf" or "webpage" url TEXT, for webpages (NULL for pdfs) file path TEXT, for pafs (NULL for webpages) title TEXT, page number INTEGER, only used for PDFs publish date TEXT, optional, if extracted fetched at TEXT, -- when you scraped it optional (e.g. from job pages) language TEXT location TEXT, optional (e.g. 'en')) 
+
+
+
+sqlite_sequence: CREATE TABLE sqlite sequence (name,seq)
